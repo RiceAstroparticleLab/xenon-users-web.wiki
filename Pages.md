@@ -52,13 +52,22 @@ Some key components on this page are:
 
 ### JavaScripts
 The following javascript functions are found in `/javascripts/text-validations.js`:
-* ValidateForm()
-* ValiDate()
-* suggestRemoveForm()
+`ValidateForm(elem, list)`: function that makes sure none of the text fields have an invalid class and that firest and last name fields are only in extended ASCII (uses `isASCII()` function). If the form does not pass all validations, error messages will show and the form will not submit.
+**Parameters**  
+* `elem`: the name of the form that is being validated
+* `list`: the list of names of elements that the `ValiDate()` function has checked
+`ValiDate(elem)`: function that checks that date is in YYYY-MM-DD format for the text in the given element. If the date is valid, the "invalid" class will be removed but if its not valid, the "invalid" class will be added.
+**Parameters**
+* `elem`: the name of the element that will be validated
 
-#### Initializing Tables
+This javascript is actually in `/javascripts/directory_scripts.js` but I felt it grouped better with the validation functions.   
+`suggestRemoveForm(elem)`: if the user types in a day before today in the text field for `elem`, they are shown a pop up asking them if they meant to remove a member and links to the remove member form. Note that these functions are suggestions and do not prevent the user from submitting the form.
+**Parameters**
+* `elem`: the name of the element that will be checked
+
 The following javascript functions are found in `/javascripts/directory_scripts.js`:  
 
+#### Initializing Tables
 `InitializeTable()`, `InitializePrevTable()`, `TechTable()`, and `PrevTechTable()` initializes the table that displays all the current XENONnT members, members who have left the collaboration, current engineers/tech and all the engineers and tech who have left, respectively.
 
 All tables are built using [DataTables](https://datatables.net) and any dates that are displayed are formatted using [momentjs](https://momentjs.com/docs/#/displaying/).  
@@ -128,7 +137,7 @@ $(tablediv + ' tbody').on('click', 'button', function(e) {
   });
 ```
 
-**openModal()**  
+#### Opening Edit Button Modal 
 The openModal() function takes in two parameters:
 * `userInfo`: The data of the user who is being updated
 * `page`: The page that this function was called on
