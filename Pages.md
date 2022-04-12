@@ -47,7 +47,7 @@ Additional functions used in the login process:
 The main appearance for the full directory is located in `views/fulldirectory`.
 ### Components
 Some key components on this page are:
-* `updateUserModal`: modal that contains a form `formUpdateUser` which allows users to be edited. When the form is submitted it makes a POST request to ____
+* `updateUserModal`: modal that contains a form `formUpdateUser` which allows users to be edited. When the form is submitted it makes a POST request to the route as defined by `openModal()`
 * `newUserModal`: modal that contains a form `formAddUser` which allows users to be added. When the form is submitted it makes a POST request to `/shifts/users/adduser`
 
 ### JavaScripts
@@ -56,11 +56,97 @@ The following javascript functions are found in `/javascripts/text-validations.j
 * ValiDate()
 * suggestRemoveForm()
 
-The following javascript functions are found in `/javascripts/directory_scripts.js`:
-* InitializeTable(
-* InitializePrevTable(
-* TechTable(
-* PrevTechTable(
+#### Initializing Tables
+The following javascript functions are found in `/javascripts/directory_scripts.js`:  
+
+`InitializeTable()`, `InitializePrevTable()`, `TechTable()`, and `PrevTechTable()` initializes the table that displays all the current XENONnT members, members who have left the collaboration, current engineers/tech and all the engineers and tech who have left, respectively.
+
+All tables are built using [DataTables](https://datatables.net) and any dates that are displayed are formatted using [momentjs](https://momentjs.com/docs/#/displaying/).  
+
+**Data**  
+The data for tables are loaded in with an AJAX call using a POST request to a route which gets the necessary mongoDB data from the collection and returns it (see the Routes section for more information on how this functions).   
+Example code:  
+```
+ ajax: {
+      url: '/shifts/curr_table_info',
+      type: 'POST',
+ }
+```
+**Tooltips**  
+Tooltips that appear next to the 'explanations' row are built using [JQuery UI tooltips](https://jqueryui.com/tooltip/).
+
+**Rendering Dates**
+As mentioned above, momentjs is used in order to format dates. We specifically use the MMM YYYY format (displays as 'Jan 2020'). It is important that the date listed in the data is an ISODate. If the data gives an undefined value, we format the displayed values as an empty string. Otherwise, it is formatted in MMM YYYY format using the Atlantic/St.Helena timezone so all viewers see the data displayed in the same timezone. See code excerpt below.
+```
+render: function(data) {
+          if (typeof(data) === 'undefined') {
+            return '';
+          }
+          return moment(data).tz('Atlantic/St_Helena').format('MMM YYYY');
+        }
+```
+**Sorting Dates**  
+Since dates are formatted into a MMM YYYY format (ex: 'Jan 2020'), they are displayed as strings on DataTables and therefore are sorted alphabetically instead of by date. In order to deal with this issue, a [DataTables plugin to sort with momentjs](https://datatables.net/plug-ins/sorting/datetime-moment) is used.
+```
+$.fn.dataTable.moment( 'MMM YYYY' )
+```
+**Grouping by Rows**  
+The data is grouped by institute where each institute has a blue header row. This is built using the [DataTables drawCallback function](https://datatables.net/reference/option/drawCallback). The CSS is also added here to color the group header blue. See code excerpt below.
+```
+drawCallback: function(settings) {
+      var api = this.api();
+      var rows = api.rows({page: 'current'}).nodes();
+      var last = null;
+      
+      api.column(groupColumn, {page: 'current'}).data().each(function(group,i) {
+        if (last !== group) {
+          $(rows).eq(i).before(
+            '<tr class="group"><td colspan="9"><strong>' + group + 
+              '</strong></td></tr>'
+          )
+          last = group;
+        }
+      })
+    }
+```
+The institutes are then ordered by groups in ascending order.
+```
+order: [[groupColumn, 'asc']]
+```
+**Edit button and modal**  
+The rightmost column has a circular edit button which allows users with the correct permissions to edit the user in that row. The data of the current user is retrieved when the user clicks the button and if the user has the 'directory' permission or is a PI then the modal will open using the `openModal` function. Otherwise, an alert pops up saying they do not have the correct permissions.
+```
+$(tablediv + ' tbody').on('click', 'button', function(e) {
+    e.preventDefault();
+    var data = table.row($(this).parents('tr')).data();
+    var user = data.current_user;
+    if(user.groups.includes("directory") || (user.position === "PI")) {
+      openModal(data, 'fulldirectory');
+    } else {
+      alert("Sorry, you don't have the correct permissions.");
+    }
+  });
+```
+
+**openModal()**  
+The openModal() function takes in two parameters:
+* `userInfo`: The data of the user who is being updated
+* `page`: The page that this function was called on
+
+Both parameters are used to create the URL assigned to the `formUpdateUser` action. See excerpt below.
+```
+document.getElementById('formUpdateUser').action = 
+      'users/' + page + '/' + userInfo._id + '/updateContactInfoAdmin';
+```
+The function also autofills the values of the text boxes in the modal based off of the information in the database. See below for an example code excerpt of autofilling the position dropdown.
+```
+if (userInfo.position) {
+  modal.find('.modal-body select[name="position"]').val(userInfo.position).prop('selected', true);
+} else {
+  modal.find('.modal-body select[name="position"]').val('default').prop('selected', true);
+}
+```
+When the modal closes, all checkboxes and dropdowns must be cleared.  
 
 ## Routes
 
