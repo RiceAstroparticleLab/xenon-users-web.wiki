@@ -2,6 +2,8 @@ All pages currently use `Bootstrap 3.4` -- bumping up the version would require 
 
 The templating engine used for front end is `ejs`. EJS can be a bit finicky when you start learning to use it because of the syntax so keep https://ejs.co on hand for documentation and help.
 
+For information on how express works see: https://expressjs.com/en/4x/api.html#express
+
 Some important `req` elements used throughout the website:
 * `req.user`: a copy of the user document from the `users` collection that is saved when a user is authenticated. This is used to ensure that a user has the correct permissions for certain buttons, pages or features. 
 
