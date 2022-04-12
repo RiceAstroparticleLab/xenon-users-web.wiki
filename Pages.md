@@ -51,19 +51,6 @@ Some key components on this page are:
 * `newUserModal`: modal that contains a form `formAddUser` which allows users to be added. When the form is submitted it makes a POST request to `/shifts/users/adduser`
 
 ### JavaScripts
-The following javascript functions are found in `/javascripts/text-validations.js`:  
-`ValidateForm(elem, list)`: function that makes sure none of the text fields have an invalid class and that firest and last name fields are only in extended ASCII (uses `isASCII()` function). If the form does not pass all validations, error messages will show and the form will not submit.  
-**Parameters**  
-* `elem`: the name of the form that is being validated
-* `list`: the list of names of elements that the `ValiDate()` function has checked
-`ValiDate(elem)`: function that checks that date is in YYYY-MM-DD format for the text in the given element. If the date is valid, the "invalid" class will be removed but if its not valid, the "invalid" class will be added.
-**Parameters**
-* `elem`: the name of the element that will be validated
-
-This javascript is actually in `/javascripts/directory_scripts.js` but I felt it grouped better with the validation functions.   
-`suggestRemoveForm(elem)`: if the user types in a day before today in the text field for `elem`, they are shown a pop up asking them if they meant to remove a member and links to the remove member form. Note that these functions are suggestions and do not prevent the user from submitting the form.
-**Parameters**
-* `elem`: the name of the element that will be checked
 
 The following javascript functions are found in `/javascripts/directory_scripts.js`:  
 
@@ -156,6 +143,21 @@ if (userInfo.position) {
 }
 ```
 When the modal closes, all checkboxes and dropdowns must be cleared.  
+
+#### Text Validations
+The following javascript functions are found in `/javascripts/text-validations.js`:  
+`ValidateForm(elem, list)`: function that makes sure none of the text fields have an invalid class and that firest and last name fields are only in extended ASCII (uses `isASCII()` function). If the form does not pass all validations, error messages will show and the form will not submit.  
+**Parameters**  
+* `elem`: the name of the form that is being validated
+* `list`: the list of names of elements that the `ValiDate()` function has checked
+`ValiDate(elem)`: function that checks that date is in YYYY-MM-DD format for the text in the given element. If the date is valid, the "invalid" class will be removed but if its not valid, the "invalid" class will be added.
+**Parameters**
+* `elem`: the name of the element that will be validated
+
+This javascript is actually in `/javascripts/directory_scripts.js` but I felt it grouped better with the validation functions.   
+`suggestRemoveForm(elem)`: if the user types in a day before today in the text field for `elem`, they are shown a pop up asking them if they meant to remove a member and links to the remove member form. Note that these functions are suggestions and do not prevent the user from submitting the form.
+**Parameters**
+* `elem`: the name of the element that will be checked
 
 ## Routes
 
