@@ -33,3 +33,19 @@ PORT=
 ERROR_FILE=""
 ```
 For more info on how to get the necessary values for these, please see the tab on Environmental Variables.
+
+# Source code structure
+```
+xenon-users-web/
+├── bin/
+├── config/
+├── public/
+│   ├── images/
+│   ├── javascripts/
+│   └── stylesheets/
+├── routes/
+└── views/
+    └── components/
+
+```
+The `bin/` folder contains the `www` file which contains the startup scripts for the website. The `config/` folder contains the file which configures all the different Passport.js strategies used as authentication for the website. The `images/`, `javascripts/`, and `stylesheets` contain all the static assets that are served through the `express.static` middleware. The `routes/` folder contains different files that create routers as modules (mini-apps) which are then mounted on a path in the main app. The `views/` folder contains all the EJS files with the HTML that gets rendered for each page. The `components/` folder within it contains components which can be reused inside main pages by just including them wherever necessary using `<% include components/XXXX %> where `XXXX` represents the name of the component. Beyond that, any other included file provides support for packages, license information, and development.
