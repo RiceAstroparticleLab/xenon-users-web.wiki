@@ -40,9 +40,29 @@ Additional functions used in the login process:
 * `logToFile()`: if an error occurs during the login process, this function logs the error to the specified file
 
 
-
 # Profile
 # Shifts
 # Full Directory
+## Views
+The main appearance for the full directory is located in `views/fulldirectory`.
+### Components
+Some key components on this page are:
+* `updateUserModal`: modal that contains a form `formUpdateUser` which allows users to be edited. When the form is submitted it makes a POST request to ____
+* `newUserModal`: modal that contains a form `formAddUser` which allows users to be added. When the form is submitted it makes a POST request to `/shifts/users/adduser`
+
+### JavaScripts
+The following javascript functions are found in `/javascripts/text-validations.js`:
+* ValidateForm()
+* ValiDate()
+* suggestRemoveForm()
+
+The following javascript functions are found in `/javascripts/directory_scripts.js`:
+* InitializeTable(
+* InitializePrevTable(
+* TechTable(
+* PrevTechTable(
+
+## Routes
+
 # Forms
 # Institutes
