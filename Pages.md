@@ -51,8 +51,8 @@ Some key components on this page are:
 * `newUserModal`: modal that contains a form `formAddUser` which allows users to be added. When the form is submitted it makes a POST request to `/shifts/users/adduser`
 
 ### JavaScripts
-The following javascript functions are found in `/javascripts/text-validations.js`:
-`ValidateForm(elem, list)`: function that makes sure none of the text fields have an invalid class and that firest and last name fields are only in extended ASCII (uses `isASCII()` function). If the form does not pass all validations, error messages will show and the form will not submit.
+The following javascript functions are found in `/javascripts/text-validations.js`:  
+`ValidateForm(elem, list)`: function that makes sure none of the text fields have an invalid class and that firest and last name fields are only in extended ASCII (uses `isASCII()` function). If the form does not pass all validations, error messages will show and the form will not submit.  
 **Parameters**  
 * `elem`: the name of the form that is being validated
 * `list`: the list of names of elements that the `ValiDate()` function has checked
