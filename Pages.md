@@ -31,7 +31,7 @@ The following route creates the callback link necessary to complete GitHub authe
 * `router.get('/github/callback')`
 
 ## API
-All API calls that are used in the login process can be found in `config/passport.js`. To authenticate with GitHub, email or LNGS, the `passport.use()` function is used.  
+All API calls that are used in the login process can be found in `config/passport.js`. To authenticate with GitHub (https://www.passportjs.org/packages/passport-github2/), email (https://www.passportjs.org/packages/passport-local/) or LNGS (https://www.passportjs.org/packages/passport-ldapauth/), the `passport.use()` function is used.  
 * **GitHub only**: In the event that a user is able to authenticate with their GitHub account, `@octokit/rest` (https://octokit.github.io/rest.js/v18/) is used in order to ensure that the user is both part of XENON1T and XENONnT GitHub organizations. 
 * If the authentication is successful, `PopulateProfile()` is called in order to populate the profile for the authenticated user. This will allow for their information to be saved and used throughout the session.
 * The MongoDB `users` collection is also queried to ensure that the email, GitHub or LNGS ID match with someone in our database. If not, their authentication fails.
