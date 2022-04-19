@@ -3,8 +3,10 @@
 In order to get started locally: 
 1. Clone the repo: `git clone https://github.com/RiceAstroparticleLab/xenon-users-web.git`
 2. Add a `.env` file with all the required environmental variables
-3. From the root directory run `npm start`
-4. If running locally open `http://localhost:3000/` in your browser. Otherwise, check `https://xenonnt.lngs.infn.it/shifts/` and hope everything is right.
+3. In order for the app to run, `MONGO_LOCAL_URI`, `DAQ_MONGO_URI`, `GITHUB_CLIENT_ID`, and `EXPRESS_SESSION` must not be left blank. In order to log in, you must have at least created an OAuth app or created a `GENERAL_LOGIN_PW` instead.
+4. If running locally, the base url must be set to an empty string (`BASE_URL=""`). If running on LNGS machine, the `BASE_URL="/shifts"`. This variable must be set in both the `.env` file and `public/javascripts/directory_scripts.js` to the correct value in order to have access to the javascripts in that file.
+5. From the root directory run `npm start`
+6. If running locally open `http://localhost:3000/` in your browser. Otherwise, check `https://xenonnt.lngs.infn.it/shifts/` and hope everything is right.
 
 ## Required environmental variables
 
